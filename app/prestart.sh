@@ -10,3 +10,7 @@ echo "##### A continuacion vamos a ejecutar el script de python.####"
 python /app/app/database/session.py
 
 echo "##### El script python se ejecuto correctamente ####"
+
+#Luego podemos ejecutar migraciones
+
+#Luego podemos crear data inicial

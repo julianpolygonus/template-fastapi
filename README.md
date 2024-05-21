@@ -228,12 +228,27 @@ pip install -r requirements.txt
 ```bash
 touch .env
 ```
+## Iniciar proyecto de desarrollo local con base de datos SQLite
+
+1) Debemos instalar DB Browser for SQLite https://sqlitebrowser.org/
+
+sudo add-apt-repository -y ppa:linuxgndu/sqlitebrowser
+
+sudo apt-get update
+
+sudo apt-get install sqlitebrowser
+
+2) Ahora con la interfaz grafica de Sqlite podemos crear un archivo que sera nuestra base de datos o podemos dejar que se cree cuando creamos la base de datos y tablas con SQLModel.
+
+Tenga en cuenta que para pobrar scripts debe ejecutar los scripts.py como modulos es decir, python -m PATH
 
 ## Iniciar proyecto de desarrollo local con Docker y Docker Compose
 
-## Iniciar proyecto de desarrollo local con base de datos SQLite
-
 ## Inicar proyecto de desarrollo local con base de datos PostgreSQL
+
+Motor (Engine) de bases de datos compatibles con sqlalchemy:
+https://docs.sqlalchemy.org/en/14/core/engines.html
+https://docs.sqlalchemy.org/en/14/tutorial/engine.html
 
 ## Licencia
 
