@@ -1,3 +1,11 @@
+# Proyecto template 2024. 
+
+**Desarrollado por Julian Andres Montoya Carvajal (julianmontoya3.1416@gmail.com)**
+
+Esta es proyecto plantilla utilizando el framework FastAPI 💪
+
+Para conocer la documentacion del framework visite https://fastapi.tiangolo.com/
+
 ## Iniciar proyecto de desarrollo local desde cero
 
 1) 
@@ -83,6 +91,11 @@ Para ejecutar tu aplicacion ingresa los siguientes comandos para ejecutar el ser
 ```bash
 uvicorn app.main:app --reload 
 ```
+o
+
+```bash
+fastapi dev app/main.py
+```
 
 * Visita `http://localhost:8000/` en tu navegador para acceder a la aplicacion
 
@@ -94,17 +107,69 @@ Deseamos subir nuestro proyecto a github para ello vamos a ejecutar los siguient
 
 1) Creamos repositorio en github sin archivo readme.md ya que se encuentra en local.
 
-2) Configuramos proyecto localmente
+2) Instalamos git en local
 
+```bash
+sudo apt install git
+``` 
+
+```bash
+git --version
+```
+
+3) Debemos establecer  nombre de usuario y dirección de correo electrónico:
+
+```bash
+git config –global user.email correo_de_persona
+```
+
+```bash
+git config –global user.name nombre_de_usuario
+```
+
+Para probar que se hizo bien ejecutamos lo siguiente:
+
+```bash
+git config --list
+```
+
+```bash
+git config –global user.email 
+```
+
+```bash
+git config –global user.name 
+```
+
+4) Configuramos proyecto localmente con los siguientes comandos
+
+```bash
 git init
+```
+
+```bash
 git add *
+```
+
+añadimos tambien archivos ocultos como .git_ignore y muchos mas
+
+```bash
 git commit -m "mi primer commit"
+```
 
-Conectar repositorio local con repositorio remoto 
+5) Conectar repositorio local con repositorio remoto 
 
+```bash
 git remote add origin https://github.com/apoyoticsmedicina/prueba.git
+```
+
+```bash
 git branch -M main
+```
+
+```bash
 git push -u origin main
+```
 
 ## Iniciar proyecto de desarrollo desde repositorio
 
@@ -163,6 +228,10 @@ pip install -r requirements.txt
 ```bash
 touch .env
 ```
+
+## Iniciar proyecto de desarrollo local con Docker y Docker Compose
+
+## Iniciar proyecto de desarrollo local con base de datos SQLite
 
 ## Licencia
 
