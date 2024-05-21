@@ -233,6 +233,8 @@ touch .env
 
 ## Iniciar proyecto de desarrollo local con base de datos SQLite
 
+## Inicar proyecto de desarrollo local con base de datos PostgreSQL
+
 ## Licencia
 
 Este proyecto está licenciado bajo la Licencia MIT.
