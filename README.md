@@ -48,6 +48,7 @@ source env/bin/activate
 pip install fastapi
 pip install sqlmodel
 pip install tenacity (para conexion con db)
+pip install pydantic-settings (para variables de entorno)
 ```
 
 ```bash
@@ -93,6 +94,8 @@ prueba
 ├── README.md
 └── requirements.txt
 ```
+
+9) Creamos archivo de base de datos sqlite. Para ello ejecutamos el script session.py
 
 ## Ejecutar la aplicacion localmente
 
@@ -236,8 +239,11 @@ pip install -r requirements.txt
 8) Crea archivo `.env` con variables de entorno necesarias
 
 ```bash
-touch .env
+touch .env                                               
 ```
+
+9) Crear base de datos sqlite. Para ello ejecute el script session.py o mirar como correr el script prestart.sh al iniciar fastapi
+
 ## Iniciar proyecto de desarrollo local con base de datos SQLite
 
 1) Debemos instalar DB Browser for SQLite https://sqlitebrowser.org/
@@ -263,7 +269,11 @@ Nota: Tenga en cuenta que para probar scripts debe ejecutar los scripts.py como 
 * Asegurate de instalar Docker version 24.0.7 y ademas Docker Compose version 2.21.0.
 El siguiente link te puede ayudar a obtener los dos https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-on-ubuntu-22-04
 
-## Inicar proyecto de desarrollo local con base de datos PostgreSQL
+### Etapa de desarrollo con docker  y sqlite
+
+### Etapa de desarrollo con docker y postgresql
+
+## Iniciar proyecto de desarrollo local con base de datos PostgreSQL
 
 Motor (Engine) de bases de datos compatibles con sqlalchemy:
 https://docs.sqlalchemy.org/en/14/core/engines.html
