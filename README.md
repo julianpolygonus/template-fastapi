@@ -2,9 +2,9 @@
 
 **Desarrollado por Julian Andres Montoya Carvajal (julianmontoya3.1416@gmail.com)**
 
-Esta es proyecto plantilla utilizando el framework FastAPI 💪
+Esta es proyecto plantilla utilizando el framework FastAPI 💪 y el ORM SQLModel 💪💪
 
-Para conocer la documentacion del framework visite https://fastapi.tiangolo.com/
+Para conocer la documentacion del framework visite https://fastapi.tiangolo.com/ y https://sqlmodel.tiangolo.com/
 
 ## Iniciar proyecto de desarrollo local desde cero
 
@@ -47,6 +47,7 @@ source env/bin/activate
 ```bash
 pip install fastapi
 pip install sqlmodel
+pip install tenacity (para conexion con db)
 ```
 
 ```bash
@@ -66,21 +67,30 @@ prueba
 ├── app
 │   ├── config
 │   │   └── config.py
+│   ├── database
+│   │   └── session.py
+│   ├── dependencies.py
 │   ├── main.py
+│   ├── models
+│   │   ├── Hero.py
+│   │   └── Team.py
+│   ├── prestart.sh
+│   └── tests
 ├── data_fake_desarrollo.sql
 ├── docker-compose.override.yml
 ├── docker-compose.traefik.yml
 ├── docker-compose.yml
 ├── Dockerfile
 ├── .dockerignore
+├── .env
 ├── env
 │   ├── bin
 │   │   ├── ...
-│   ├── ...   
+│   ├── ... 
 ├── .env_example
 ├── .gitignore
 ├── LICENSE
-└── README.md
+├── README.md
 └── requirements.txt
 ```
 
@@ -232,17 +242,26 @@ touch .env
 
 1) Debemos instalar DB Browser for SQLite https://sqlitebrowser.org/
 
+```bash
 sudo add-apt-repository -y ppa:linuxgndu/sqlitebrowser
+```
 
+```bash
 sudo apt-get update
+```
 
+```bash
 sudo apt-get install sqlitebrowser
+```
 
-2) Ahora con la interfaz grafica de Sqlite podemos crear un archivo que sera nuestra base de datos o podemos dejar que se cree cuando creamos la base de datos y tablas con SQLModel.
+2) Ahora con la interfaz grafica de SQLite podemos crear un archivo que sera nuestra base de datos o podemos dejar que se cree cuando creamos la base de datos y tablas con SQLModel.
 
-Tenga en cuenta que para pobrar scripts debe ejecutar los scripts.py como modulos es decir, python -m PATH
+Nota: Tenga en cuenta que para probar scripts debe ejecutar los scripts.py como modulos, es decir, python -m PATH (https://sqlmodel.tiangolo.com/tutorial/code-structure/)
 
 ## Iniciar proyecto de desarrollo local con Docker y Docker Compose
+
+* Asegurate de instalar Docker version 24.0.7 y ademas Docker Compose version 2.21.0.
+El siguiente link te puede ayudar a obtener los dos https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-on-ubuntu-22-04
 
 ## Inicar proyecto de desarrollo local con base de datos PostgreSQL
 

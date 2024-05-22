@@ -1,2 +1,10 @@
-from app.database.session import SQLITE_FILE_NAME
-print("Hola mundo")
+#tabla de uno
+from typing import Optional
+from sqlmodel import SQLModel, Field, Relationship
+
+class Team(SQLModel, table=True):
+    id: Optional[int] = Field(default=None, primary_key=True)
+    name: str = Field(index=True)
+    headquarters: str
+
+    heroes: list["Hero"] = Relationship(back_populates="team")

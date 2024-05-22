@@ -1,25 +1,58 @@
-from sqlmodel import SQLModel, create_engine
+from sqlmodel import SQLModel, create_engine, Session, select
+from sqlalchemy import Engine
+from tenacity import after_log, before_log, retry, stop_after_attempt, wait_fixed
+import logging
 #Importamos todos los modelos
-from app.models import Hero
-
-SQLITE_FILE_NAME = "database_prueba.db"
-SQLITE_URL = f"sqlite:///{SQLITE_FILE_NAME}"
-ECHO=True
+from app.models import Hero, Team
+from app.config.config import SQLITE_URL,ECHO
 
 #Motor(Engine) de base de datos: maneja la comunicacion con la base de datos, normalmente solo se tiene un engine para toda la aplicacion y reutilizarlo en todas partes.
 ###################################################
-engine = create_engine(SQLITE_URL, echo=ECHO)
+connect_args = {"check_same_thread": False}
+engine = create_engine(SQLITE_URL, echo=ECHO,connect_args=connect_args)
 
-def create_tables_and_db():
-    #crear la base de datos sqlite y las tablas
+def function_create_tables():
+    #crear las tablas en sqlite
     #Para el caso de postgresql la base de datos no sea crea, solo se establece conexion y se crean las tablas
-    #Para el caso de migraciones esta funcion podria cambiar totalmente
+    #Para el caso de migraciones esta funcion podria cambiar totalmente y la linea de SQLModel.metadata.create_all(engine) ya no seria suficiente, para profundizar mas en el tema de migraciones ver Alembic
     SQLModel.metadata.create_all(engine)
+
+#backend_pre_start
+######################################################################################################
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
+
+max_tries = 60 * 5  # 5 minutes
+wait_seconds = 1
+
+@retry(
+    stop=stop_after_attempt(max_tries),
+    wait=wait_fixed(wait_seconds),
+    before=before_log(logger, logging.INFO),
+    after=after_log(logger, logging.WARN),
+)
+def init(db_engine: Engine) -> None:
+    try:
+        with Session(db_engine) as session:
+            # Try to create session to check if DB is awake
+            session.exec(select(1))
+    except Exception as e:
+        logger.error(e)
+        raise e
+
+def main() -> None:  
+    logger.info("Iniciando servicio")
+    init(engine)
+    print("Vamos a crear tablas si es el caso")
+    function_create_tables()
+    logger.info("Servicio terminado de inicializarse")
+######################################################################################################
+#backend_pre_start
 
 #bloque principal
 if __name__ == "__main__":
-    print("Creando base de datos y tablas")
-    create_tables_and_db()
+    main()
+    
 
 
 
