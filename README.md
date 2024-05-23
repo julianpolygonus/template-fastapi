@@ -47,6 +47,7 @@ source env/bin/activate
 ```bash
 pip install fastapi
 pip install sqlmodel
+pip install psycopg2-binary (controlador para db postgresql)
 pip install tenacity (para conexion con db)
 pip install pydantic-settings (para variables de entorno)
 pip install "passlib[bcrypt]" (para la seguridad)
@@ -72,15 +73,51 @@ prueba
 ├── app
 │   ├── config
 │   │   └── config.py
+│   ├── crud
+│   │   ├── Hero.py
+│   │   ├── Team.py
+│   │   └── usuario.py
 │   ├── database
 │   │   └── session.py
 │   ├── dependencies.py
 │   ├── main.py
 │   ├── models
 │   │   ├── Hero.py
-│   │   └── Team.py
+│   │   ├── Team.py
+│   │   └── usuario_model.py
 │   ├── prestart.sh
-│   └── tests
+│   ├── routers
+│   │   ├── Hero.py
+│   │   ├── login.py
+│   │   ├── Team.py
+│   │   ├── usuario.py
+│   │   └── utils.py
+│   ├── schemas
+│   │   ├── Hero.py
+│   │   ├── Team.py
+│   │   ├── token.py
+│   │   └── usuario.py
+│   ├── security
+│   │   └── security.py
+│   ├── services
+│   │   ├── _base.py
+│   │   └── usuario.py
+│   ├── static
+│   │   ├── css
+│   │   ├── external
+│   │   ├── images
+│   │   └── js
+│   ├── templates
+│   │   ├── emails
+│   │   ├── pdf
+│   │   └── views
+│   ├── tests
+│   └── utils
+│       ├── email.py
+│       ├── exceptions.py
+│       ├── generar_verificar_token_email.py
+│       ├── pdfs.py
+│       └── service_result.py
 ├── data_fake_desarrollo.sql
 ├── docker-compose.override.yml
 ├── docker-compose.traefik.yml
@@ -90,9 +127,9 @@ prueba
 ├── .env
 ├── env
 │   ├── bin
-│   │   ├── ...
-│   ├── ... 
 ├── .env_example
+├── .git
+│   ├── branches
 ├── .gitignore
 ├── LICENSE
 ├── README.md
