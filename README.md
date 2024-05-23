@@ -49,6 +49,10 @@ pip install fastapi
 pip install sqlmodel
 pip install tenacity (para conexion con db)
 pip install pydantic-settings (para variables de entorno)
+pip install "passlib[bcrypt]" (para la seguridad)
+pip install "python-jose[cryptography]" (para la seguridad)
+pip install emails (para envio de emails)
+pip install weasyprint (para generacion de pdfs)
 ```
 
 ```bash

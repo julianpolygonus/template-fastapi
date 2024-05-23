@@ -37,6 +37,7 @@ class Settings(BaseSettings):
     
     #Variables de entorno backend
     SECRET_KEY: str = secrets.token_urlsafe(32)
+    ALGORITHM : str = "HS256"
     # 60 minutes * 24 hours * 8 days = 8 days
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60 * 24 * 8
     DOMAIN: str = "localhost" # Debemos cambiar en produccion
@@ -62,6 +63,8 @@ class Settings(BaseSettings):
     EMAILS_FROM_EMAIL: str | None = None
     EMAILS_FROM_NAME: str | None = None
 
+    EMAIL_TEMPLATES_DIR: str = "app/templates/emails/"
+
     @model_validator(mode="after")
     def _set_default_emails_from(self) -> Self:
         if not self.EMAILS_FROM_NAME:
@@ -69,6 +72,8 @@ class Settings(BaseSettings):
         return self
 
     EMAIL_RESET_TOKEN_EXPIRE_HOURS: int = 48
+    EMAIL_CONFIRM_TOKEN_EXPIRE_HOURS: int = 48
+    EMAIL_CONFIRM_EMAIL_NEW_TOKEN_EXPIRE_HOURS: int = 48
     #Variables de entorno emails
 
     def _check_default_secret(self, var_name: str, value: str | None) -> None:

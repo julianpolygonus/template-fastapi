@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tabla con Bootstrap 5</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0; /* Eliminate default margin */
+      padding: 0; /* Eliminate default padding */
+    }
+    
+    .table-bordered {
+      border: 2px solid #000;
+    }
+    .table-bordered th,
+    .table-bordered td {
+      border: 2px solid #000;
+    }
+    .membership-header {
+      background-image: url('header_pdf.png'); /* Replace 'letterhead_image.jpg' with your image */
+      background-size: cover; /* Cover the entire container */
+      color: #fff;
+      padding: 10px;
+      text-align: center;
+    }
+    .membership-header h1 {
+      margin-bottom: 0;
+    }
+    .line {
+      border-top: 1px solid green;
+      margin-top: 20px;
+    }
+    @page {
+      margin: 100px 30px 50px 30px; /* Margen superior, derecho, inferior e izquierdo */
+      @top-center {
+          content: element(div);
+      }
+      @bottom-center {
+          content: element(footer);
+      }
+  }
+
+  .header, .footer {
+      position: running(header);
+  }
+
+  .content {
+      margin-top: 100px; /* Ajuste para dejar espacio para el encabezado */
+  }
+
+  .page {
+      counter-increment: page;
+      content: counter(page);
+  }
+
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container-fluid"> <!-- Use container-fluid for full-width -->
+      <div class="row">
+        <div class="col membership-header">
+          <h1>Programación Académica</h1>
+          <div class="line"></div>
+        </div>
+      </div>
+  </header>
+  
+  <!-- Header 
+  <header class="header">
+    <div class="container-fluid">
+        <div class="row align-items-center">
+            <div class="col">
+                
+            </div>
+            <div class="col text-center">
+                <h1 class="display-6">Programación académica</h1>
+            </div>
+        </div>
+    </div>
+  </header>-->
+
+  <h1>PLAN DE ESTUDIOS DE {{programa.programa}} PARA EL AÑO {{año}}-{{periodo}}</h1>
+  <div class="container mt-5">
+    <div class="row">
+      <div class="col">
+        <table class="table">
+          <thead>
+            <tr>
+              <th colspan="2">PROGRAMA ACADEMICO</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Codigo del programa</th>
+              <td>{{programa.codigo_programa}}</td>
+            </tr>
+            <tr>
+              <th scope="row">Programa academico</th>
+              <td>{{programa.programa}}</td>
+            </tr>
+            <tr>
+              <th scope="row">Nivel</th>
+              <td>{{programa.nivel._value_}}</td>
+            </tr>
+            <tr>
+              <th scope="row">Registro calificado</th>
+              <td>{{programa.registro_calificado}}</td>
+            </tr>
+            <tr>
+              <th scope="row">Fecha de registro calificado</th>
+              <td>{{programa.fecha_registro_calificado}}</td>
+            </tr>
+            <tr>
+              <th scope="row">Fecha de vencimiento de registro calificado</th>
+              <td>{{programa.fecha_vencimiento_registro}}</td>
+            </tr>
+            <tr>
+              <th scope="row">Version del plan de estudios</th>
+              <td>{{plan_estudio.version}}</td>
+            </tr>
+            <tr>
+              <th scope="row">Version actual</th>
+              {% if plan_estudio.version_actual %}
+                <td>SI</td>
+              {% else %}
+                <td>NO</td>
+              {% endif %}
+            </tr>
+            <tr>
+              <th scope="row">Vigente</th>
+              {% if plan_estudio.vigente %}
+                <td>SI</td>
+              {% else %}
+                <td>NO</td>
+              {% endif %}
+            </tr>
+            <!-- Agrega más filas según sea necesario -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <h1>Cursos</h1>
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th colspan="5"> ------ MATERIA DEL PENSUM ------ </th>
+          <th colspan="4"> ------ REQUISITO ------ </th>
+        </tr>
+        <tr>
+          <th>NOMBRE</th>
+          <th>CREDITOS</th>
+          <th>CODIGO</th>
+          <th>NIVEL</th>
+          <th>AREA</th>
+          <th>TIPO</th>
+          <th>NOMBRE</th>
+          <th>CODIGO</th>
+          <th>NIVEL</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for curso in cursos %} 
+          {% if curso.requisitos is none %}
+            <tr>
+              <td>{{curso.nombre_curso}}</td>
+              <td>{{curso.creditos}}</td>
+              <td>{{curso.codigo_curso}}</td>
+              <td>{{curso.nivel}}</td>
+              <td>{{curso.area._value_}}</td>
+              <td> - </td>
+              <td> - </td>
+              <td> - </td>
+              <td> - </td>
+            </tr>
+          {% else %}
+            {% if curso.requisitos|length == 1 %}:
+              <tr>
+                {% for requisito in curso.requisitos %}
+                  <td>{{curso.nombre_curso}}</td>
+                  <td>{{curso.creditos}}</td>
+                  <td>{{curso.codigo_curso}}</td>
+                  <td>{{curso.nivel}}</td>
+                  <td>{{curso.area._value_}}</td>
+                  <td>{{requisito.tipo._value_}}</td>
+                  <td>{{requisito.nombre_curso}}</td>
+                  <td>{{requisito.codigo_curso}}</td>
+                  <td>{{requisito.nivel}}</td>
+                {% endfor %}
+              </tr>
+            {% else %}  
+              {% for i in range(curso.requisitos|length)%}
+                {% if i == 0 %}
+                  <tr>
+                    <td rowspan="{{curso.requisitos|length}}">{{curso.nombre_curso}}</td>
+                    <td rowspan="{{curso.requisitos|length}}">{{curso.creditos}}</td>
+                    <td rowspan="{{curso.requisitos|length}}">{{curso.codigo_curso}}</td>
+                    <td rowspan="{{curso.requisitos|length}}">{{curso.nivel}}</td>
+                    <td rowspan="{{curso.requisitos|length}}">{{curso.area._value_}}</td>
+                    <td>{{curso.requisitos[i].tipo._value_}}</td>
+                    <td>{{curso.requisitos[i].nombre_curso}}</td>
+                    <td>{{curso.requisitos[i].codigo_curso}}</td>
+                    <td>{{curso.requisitos[i].nivel}}</td>
+                  </tr>
+                {% else %}
+                  <tr>
+                    <td>{{curso.requisitos[i].tipo._value_}}</td>
+                    <td>{{curso.requisitos[i].nombre_curso}}</td>
+                    <td>{{curso.requisitos[i].codigo_curso}}</td>
+                    <td>{{curso.requisitos[i].nivel}}</td>
+                  </tr>
+                {% endif %}
+              {% endfor %}
+            {% endif %}
+          {% endif %}
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container text-center">
+        <p class="mb-0">Página <span class="page"></span></p>
+    </div>
+  </footer>
+
+  <style>
+    
+  </style>
+
+  <!-- Bootstrap Bundle with Popper -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
