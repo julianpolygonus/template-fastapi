@@ -25,6 +25,10 @@ async def app_exception_handler(
 async def custom_app_exception_handler(request, e):
     return await app_exception_handler(request, e)
 
+@app.get("/")
+def read_root():
+    return {"Hola": "Mundo"}
+
 # Incluimos routers
 app.include_router(usuario.router)
 app.include_router(login.router)

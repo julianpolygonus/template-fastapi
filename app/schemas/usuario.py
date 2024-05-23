@@ -36,7 +36,7 @@ class UsuarioBase(SQLModel):
     departamento_dependencia: str 
     oficina: Optional[str] = None #opcional
     username: str = Field(index=True, unique=True, min_length=5, max_length=20, regex=r'^[^\s]+$') #unico
-    correo: EmailStr = Field(index=True, unique=True) #unico
+    correo: str = Field(index=True, unique=True) #unico
     rol: roles 
              
 class UsuarioCreate(UsuarioBase):

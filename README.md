@@ -60,7 +60,7 @@ pip install weasyprint (para generacion de pdfs)
 python -m pip freeze > requirements.txt 
 ```
 
-7) Crea archivo `.env` con variables de entorno necesarias
+7) Crea archivo `.env` con variables de entorno necesarias (ver .env_example)
 
 ```bash
 touch .env
@@ -136,9 +136,7 @@ prueba
 └── requirements.txt
 ```
 
-9) Creamos archivo de base de datos sqlite. Para ello ejecutamos el script session.py
-
-## Ejecutar la aplicacion localmente
+## Ejecutar la aplicacion localmente (sin base de datos SQLite)
 
 Para ejecutar tu aplicacion ingresa los siguientes comandos para ejecutar el servidor de aplicaciones uvicorn
 
@@ -146,9 +144,19 @@ Para ejecutar tu aplicacion ingresa los siguientes comandos para ejecutar el ser
 uvicorn app.main:app --reload 
 ```
 o
-
 ```bash
 fastapi dev app/main.py
+```
+
+## Ejecutar la aplicacion localmente (con base de datos SQLite y sin generar carpetas __pycache__)
+
+```bash
+export PYTHONDONTWRITEBYTECODE=1 && ./app/prestart_dev.sh && uvicorn app.main:app --reload
+```
+o
+
+```bash
+export PYTHONDONTWRITEBYTECODE=1 && ./app/prestart_dev.sh && fastapi dev app/main.py 
 ```
 
 * Visita `http://localhost:8000/` en tu navegador para acceder a la aplicacion
@@ -250,11 +258,11 @@ Preferiblemente tener instalado Python version 3.10.12
 4) Clonar el repositorio (debe contar con git):
 
 ```bash
-git clone https://github.com/apoyoticsmedicina/Programacion-Academica-2023.git
+git clone https://github.com/apoyoticsmedicina/prueba.git
 ```
 
 ```bash
-cd codigo_prueba
+cd prueba
 ```
 
 5) Establecer entorno virtual:
@@ -283,7 +291,9 @@ pip install -r requirements.txt
 touch .env                                               
 ```
 
-9) Crear base de datos sqlite. Para ello ejecute el script session.py o mirar como correr el script prestart.sh al iniciar fastapi
+9) Crear base de datos sqlite. Para ello ejecute el script session.py o siga los pasos anteriores de ejecucion con base de datos sqlite
+
+Nota: Tenga en cuenta que para probar scripts debe ejecutar los scripts.py como modulos, es decir, python -m PATH (https://sqlmodel.tiangolo.com/tutorial/code-structure/)
 
 ## Iniciar proyecto de desarrollo local con base de datos SQLite
 
@@ -303,8 +313,6 @@ sudo apt-get install sqlitebrowser
 
 2) Ahora con la interfaz grafica de SQLite podemos crear un archivo que sera nuestra base de datos o podemos dejar que se cree cuando creamos la base de datos y tablas con SQLModel.
 
-Nota: Tenga en cuenta que para probar scripts debe ejecutar los scripts.py como modulos, es decir, python -m PATH (https://sqlmodel.tiangolo.com/tutorial/code-structure/)
-
 ## Iniciar proyecto de desarrollo local con Docker y Docker Compose
 
 * Asegurate de instalar Docker version 24.0.7 y ademas Docker Compose version 2.21.0.
@@ -314,7 +322,7 @@ El siguiente link te puede ayudar a obtener los dos https://www.digitalocean.com
 
 ### Etapa de desarrollo con docker y postgresql
 
-## Iniciar proyecto de desarrollo local con base de datos PostgreSQL
+## Iniciar proyecto de desarrollo local y produccion con base de datos PostgreSQL
 
 Motor (Engine) de bases de datos compatibles con sqlalchemy:
 https://docs.sqlalchemy.org/en/14/core/engines.html

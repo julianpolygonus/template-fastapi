@@ -37,7 +37,7 @@ async def test_email(
     ,tags=["Utils"]
     )
 async def test_template():
-    html=generar_html(context={"name":"Juli"},name_template="prueba2.html")
+    html=generar_html(context={"name":"Juli"},name_template="prueba.html")
     return html
 #################################################################################################
 
@@ -48,9 +48,8 @@ async def test_template():
     ,tags=["Utils"]
     )
 async def test_pdf():
-    html=generar_html(context={"name":"Juli"},name_template="prueba2.html")
+    html=generar_html(context={"name":"Juli"},name_template="prueba.html")
     pdf=generar_pdf(html)
     headers = {'Content-Disposition': f'attachment; filename="test_pdf.pdf"'}
-    
     return Response(bytes(pdf), headers=headers, media_type='application/pdf')
 #################################################################################################
