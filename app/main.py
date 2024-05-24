@@ -1,3 +1,4 @@
+import uvicorn
 from fastapi import FastAPI, Request
 from fastapi.templating import Jinja2Templates
 from fastapi.staticfiles import StaticFiles
@@ -36,3 +37,6 @@ app.include_router(utils.router)
 app.include_router(Team.router)
 app.include_router(Hero.router)
 app.include_router(Hero_test.router)
+
+if __name__ == "__main__":
+    uvicorn.run(app, host="0.0.0.0", port=8000)
