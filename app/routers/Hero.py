@@ -14,7 +14,6 @@ def create_hero(*, session: Session = Depends(get_session), hero: HeroCreate):
     session.refresh(db_hero)
     return db_hero
 
-
 @router.get("/heroes/", response_model=list[HeroPublic], tags=["Heroes"])
 def read_heroes(
     *,
@@ -25,14 +24,12 @@ def read_heroes(
     heroes = session.exec(select(Hero).offset(offset).limit(limit)).all()
     return heroes
 
-
 @router.get("/heroes/{hero_id}", response_model=HeroPublicWithTeam, tags=["Heroes"])
 def read_hero(*, session: Session = Depends(get_session), hero_id: int):
     hero = session.get(Hero, hero_id)
     if not hero:
         raise HTTPException(status_code=404, detail="Hero not found")
     return hero
-
 
 @router.patch("/heroes/{hero_id}", response_model=HeroPublic, tags=["Heroes"])
 def update_hero(
@@ -48,7 +45,6 @@ def update_hero(
     session.commit()
     session.refresh(db_hero)
     return db_hero
-
 
 @router.delete("/heroes/{hero_id}", tags=["Heroes"])
 def delete_hero(*, session: Session = Depends(get_session), hero_id: int):

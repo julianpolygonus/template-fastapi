@@ -54,6 +54,7 @@ pip install "passlib[bcrypt]" (para la seguridad)
 pip install "python-jose[cryptography]" (para la seguridad)
 pip install emails (para envio de emails)
 pip install weasyprint (para generacion de pdfs)
+pip install pytest (para pruebas unitarias)
 ```
 
 ```bash

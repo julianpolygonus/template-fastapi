@@ -8,7 +8,7 @@ from app.config.config import settings
 
 #Motor(Engine) de base de datos: maneja la comunicacion con la base de datos, normalmente solo se tiene un engine para toda la aplicacion y reutilizarlo en todas partes.
 ###################################################
-connect_args = {"check_same_thread": False}
+connect_args = {"check_same_thread": False} # Solo es necesario para SQLite
 engine = create_engine(str(settings.SQLITE_URL), echo=bool(settings.ECHO), connect_args=connect_args)
 
 def function_create_tables():

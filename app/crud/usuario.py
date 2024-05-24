@@ -10,7 +10,7 @@ from app.models.usuario_model import Usuario
 from app.schemas.usuario import UsuarioInDB
 
 ####### Capa de acceso a base de datos #######
-
+#Al crear funciones que solo se dedican a interactuar con la base de datos (obtener un usuario o un elemento) independientemente de su función de operación de ruta , puede reutilizarlas más fácilmente en varias partes y también agregar pruebas unitarias para ellas.
 class UsuarioCRUD(AppCRUD):
     
     #Crear o registrar un usuario (Create o Registrar)
