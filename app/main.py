@@ -4,7 +4,7 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.responses import JSONResponse
 from app.utils.exceptions import AppExceptionCase
 # Importamos routers de cada servicio
-from app.routers import usuario, login, utils, Team, Hero
+from app.routers import usuario, login, utils, Team, Hero, Hero_test
 
 app = FastAPI()
 
@@ -35,3 +35,4 @@ app.include_router(login.router)
 app.include_router(utils.router)
 app.include_router(Team.router)
 app.include_router(Hero.router)
+app.include_router(Hero_test.router)
