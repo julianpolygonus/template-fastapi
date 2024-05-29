@@ -5,7 +5,7 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.responses import JSONResponse
 from app.utils.exceptions import AppExceptionCase
 # Importamos routers de cada servicio
-from app.routers import usuario, login, utils, Team, Hero, Hero_test
+from app.routers import hero, prueba_hero, team, usuario, login, utils
 
 app = FastAPI()
 
@@ -34,9 +34,9 @@ def read_root():
 app.include_router(usuario.router)
 app.include_router(login.router)
 app.include_router(utils.router)
-app.include_router(Team.router)
-app.include_router(Hero.router)
-app.include_router(Hero_test.router)
+app.include_router(team.router)
+app.include_router(hero.router)
+app.include_router(prueba_hero.router)
 
 if __name__ == "__main__":
     uvicorn.run(app, host="0.0.0.0", port=8000)

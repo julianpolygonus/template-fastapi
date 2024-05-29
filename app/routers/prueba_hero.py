@@ -1,8 +1,8 @@
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlmodel import Session, select
 from app.dependencies import get_session
-from app.schemas.Hero_test import Hero_test_Create, Hero_test_Public, Hero_test_Update
-from app.models.Hero_test import Hero_test
+from app.schemas.prueba_hero import Hero_test_Create, Hero_test_Public, Hero_test_Update
+from app.models.prueba_hero_model import Hero_test
 
 router = APIRouter()
 

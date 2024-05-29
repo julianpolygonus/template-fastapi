@@ -1,8 +1,8 @@
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlmodel import Session, select
 from app.dependencies import get_session
-from app.schemas.Team import TeamPublic, TeamCreate, TeamUpdate, TeamPublicWithHeroes
-from app.models.Team import Team
+from app.schemas.team import TeamPublic, TeamCreate, TeamUpdate, TeamPublicWithHeroes
+from app.models.team_model import Team
 
 router = APIRouter()
 

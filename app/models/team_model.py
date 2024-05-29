@@ -1,5 +1,5 @@
 #tabla de uno
-from app.schemas.Team import TeamBase
+from app.schemas.team import TeamBase
 from sqlmodel import Field, Relationship
 
 class Team(TeamBase, table=True):

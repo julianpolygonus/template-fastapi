@@ -20,5 +20,5 @@ class TeamPublicWithHeroes(TeamPublic):
 
 # Importaciones relacionados con modelos y esquemas
 # El codigo siguiente no es elegante, aun asi resuelve el problema de importaciones circulares
-from app.schemas.Hero import HeroPublic
+from app.schemas.hero import HeroPublic
 HeroPublic.update_forward_refs()

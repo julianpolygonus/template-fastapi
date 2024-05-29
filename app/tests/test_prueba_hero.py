@@ -3,7 +3,7 @@ from fastapi.testclient import TestClient
 from sqlmodel import Session, SQLModel, create_engine
 from sqlmodel.pool import StaticPool  # Para base de datos en memoria
 #Importamos todos los modelos
-from app.models.Hero_test import Hero_test
+from app.models.prueba_hero_model import Hero_test
 from app.dependencies import get_session
 
 from app.main import app
@@ -31,7 +31,7 @@ def client_fixture(session: Session):
     app.dependency_overrides.clear()
 #######################################################################
 
-def test_create_hero(client: TestClient):
+def test_create_hero_test(client: TestClient):
     response = client.post(
         "/heroes_test/", json={"name": "Deadpond", "secret_name": "Dive Wilson"}
     )

@@ -8,12 +8,12 @@ class HeroBase(SQLModel):
     age: int | None = Field(default=None, index=True)
     team_id: int | None = Field(default=None, foreign_key="team.id")
 
-class HeroPublic(HeroBase):
-    id: int
-
 class HeroCreate(HeroBase):
     pass
 
+class HeroPublic(HeroBase):
+    id: int
+    
 class HeroUpdate(SQLModel):
     name: str | None = None
     secret_name: str | None = None
@@ -25,5 +25,5 @@ class HeroPublicWithTeam(HeroPublic):
 
 # Importaciones relacionados con modelos y esquemas
 # El codigo siguiente no es elegante, aun asi resuelve el problema de importaciones circulares
-from app.schemas.Team import TeamPublic
+from app.schemas.team import TeamPublic
 TeamPublic.update_forward_refs()
