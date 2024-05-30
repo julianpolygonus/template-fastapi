@@ -55,6 +55,7 @@ pip install "python-jose[cryptography]" (para la seguridad)
 pip install emails (para envio de emails)
 pip install weasyprint (para generacion de pdfs)
 pip install pytest (para pruebas unitarias)
+pip install alembic (para migraciones)
 ```
 
 ```bash
@@ -73,35 +74,50 @@ touch .env
 prueba
 ├── app
 │   ├── config
-│   │   └── config.py
+│   │   ├── config.py
+│   │   └── __init__.py
 │   ├── crud
-│   │   ├── Hero.py
-│   │   ├── Team.py
+│   │   ├── hero.py
+│   │   ├── __init__.py
+│   │   ├── team.py
 │   │   └── usuario.py
 │   ├── database
+│   │   ├── __init__.py
 │   │   └── session.py
 │   ├── dependencies.py
+│   ├── __init__.py
 │   ├── main.py
 │   ├── models
-│   │   ├── Hero.py
-│   │   ├── Team.py
+│   │   ├── hero_model.py
+│   │   ├── __init__.py
+│   │   ├── prueba_hero_model.py
+│   │   ├── team_model.py
 │   │   └── usuario_model.py
+│   ├── prestart_dev.sh
 │   ├── prestart.sh
 │   ├── routers
-│   │   ├── Hero.py
+│   │   ├── hero.py
+│   │   ├── __init__.py
 │   │   ├── login.py
-│   │   ├── Team.py
+│   │   ├── prueba_hero.py
+│   │   ├── team.py
 │   │   ├── usuario.py
 │   │   └── utils.py
 │   ├── schemas
-│   │   ├── Hero.py
-│   │   ├── Team.py
+│   │   ├── hero.py
+│   │   ├── __init__.py
+│   │   ├── prueba_hero.py
+│   │   ├── team.py
 │   │   ├── token.py
 │   │   └── usuario.py
 │   ├── security
+│   │   ├── __init__.py
 │   │   └── security.py
 │   ├── services
 │   │   ├── _base.py
+│   │   ├── hero.py
+│   │   ├── __init__.py
+│   │   ├── team.py
 │   │   └── usuario.py
 │   ├── static
 │   │   ├── css
@@ -113,13 +129,19 @@ prueba
 │   │   ├── pdf
 │   │   └── views
 │   ├── tests
+│   │   ├── conftest.py
+│   │   ├── __init__.py
+│   │   ├── test_main.py
+│   │   └── test_prueba_hero.py
 │   └── utils
 │       ├── email.py
 │       ├── exceptions.py
 │       ├── generar_verificar_token_email.py
+│       ├── __init__.py
 │       ├── pdfs.py
 │       └── service_result.py
 ├── data_fake_desarrollo.sql
+├── data_sqlite_env.db
 ├── docker-compose.override.yml
 ├── docker-compose.traefik.yml
 ├── docker-compose.yml
@@ -128,13 +150,16 @@ prueba
 ├── .env
 ├── env
 │   ├── bin
+│   ├── ...
 ├── .env_example
 ├── .git
 │   ├── branches
+│   ├── ...
 ├── .gitignore
 ├── LICENSE
 ├── README.md
 └── requirements.txt
+
 ```
 
 ## Ejecutar la aplicacion localmente (sin base de datos SQLite)

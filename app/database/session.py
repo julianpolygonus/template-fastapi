@@ -9,12 +9,12 @@ from app.config.config import settings
 #Motor(Engine) de base de datos: maneja la comunicacion con la base de datos, normalmente solo se tiene un engine para toda la aplicacion y reutilizarlo en todas partes.
 ###################################################
 connect_args = {"check_same_thread": False} # Solo es necesario para SQLite
-engine = create_engine(str(settings.SQLITE_URL), echo=bool(settings.ECHO), connect_args=connect_args)
+engine = create_engine(str(settings.SQLITE_URL), echo=bool(settings.ECHO), connect_args=connect_args) # Para el caso de base de datos postgresql, cambiar settings.SQLITE_URL por settings.SQLALCHEMY_DATABASE_URI
 
 def function_create_tables():
     #crear las tablas en sqlite
     #Para el caso de postgresql la base de datos no sea crea, solo se establece conexion y se crean las tablas
-    #Para el caso de migraciones esta funcion podria cambiar totalmente y la linea de SQLModel.metadata.create_all(engine) ya no seria suficiente, para profundizar mas en el tema de migraciones ver Alembic
+    #Para el caso de migraciones esta funcion no se deberia ejecutar, en otras palabras la linea de SQLModel.metadata.create_all(engine) deberia desaparecer pues las tablas se crean con las migraciones de alembic (alembic upgrade head), como puedo ver el proyecto de fastapi en esta funcion no crean las tablas pero si ejecutan datos iniciales para la base de datos. 
     SQLModel.metadata.create_all(engine)
 
 #backend_pre_start
@@ -42,9 +42,9 @@ def init(db_engine: Engine) -> None:
 
 def main() -> None:  
     logger.info("Iniciando servicio")
-    init(engine)
+    init(engine) # para el caso SQLite aca se crea el archivo de base de datos y verifica conexion, para el caso de postgresql aca solo se verifica conexion, pues se supone que ya se creo la base de datos con el docker
     print("Vamos a crear tablas si es el caso")
-    function_create_tables()
+    function_create_tables() # si estamos en migraciones esta linea no se deberia ejecutar
     logger.info("Servicio terminado de inicializarse")
 ######################################################################################################
 #backend_pre_start
