@@ -1,8 +1,8 @@
 """Migracion inicial
 
-Revision ID: 8843342fd264
+Revision ID: 3d2132088343
 Revises: 
-Create Date: 2024-05-31 10:29:18.061490
+Create Date: 2024-05-31 11:56:24.665838
 
 """
 from typing import Sequence, Union
@@ -14,7 +14,7 @@ import sqlmodel.sql.sqltypes
 
 
 # revision identifiers, used by Alembic.
-revision: str = '8843342fd264'
+revision: str = '3d2132088343'
 down_revision: Union[str, None] = None
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
