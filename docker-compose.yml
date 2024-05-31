@@ -3,7 +3,7 @@ services:
   db:
     image: postgres:14
     container_name: database
-    #volumes:
+    volumes:
       #- app-db-data:/var/lib/postgresql/data/pgdata
     env_file:
       - .env
@@ -82,8 +82,8 @@ services:
       - traefik-public
       - default
  
-#volumes:
-  #app-db-data:
+volumes:
+  app-db-data:
   
 networks:
   traefik-public:

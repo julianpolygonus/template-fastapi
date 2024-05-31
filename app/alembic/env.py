@@ -5,16 +5,19 @@ from sqlalchemy import engine_from_config
 from sqlalchemy import pool
 
 from alembic import context
+
+# this is the Alembic Config object, which provides
+# access to the values within the .ini file in use.
+config = context.config
+
+from app.config.config import settings
 from sqlmodel import SQLModel
 #Importar modelos
 from app.models.hero_model import Hero
 from app.models.team_model import Team
 from app.models.usuario_model import Usuario
 from app.models.prueba_hero_model import Hero_test
-
-# this is the Alembic Config object, which provides
-# access to the values within the .ini file in use.
-config = context.config
+from app.models.prueba_model import Prueba
 
 # Interpret the config file for Python logging.
 # This line sets up loggers basically.
@@ -25,7 +28,6 @@ if config.config_file_name is not None:
 # for 'autogenerate' support
 # from myapp import mymodel
 # target_metadata = mymodel.Base.metadata
-
 target_metadata = SQLModel.metadata
 
 # other values from the config, defined by the needs of env.py,
@@ -42,7 +44,7 @@ def get_url():
     return f"postgresql+psycopg://{user}:{password}@{server}:{port}/{db}"
 
 def get_url_sqlite():
-    sqlite_file_name = os.getenv("SQLITE_FILE_NAME", "")
+    sqlite_file_name = settings.SQLITE_FILE_NAME
     return f"sqlite:///{sqlite_file_name}"
 
 def run_migrations_offline() -> None:
@@ -63,7 +65,6 @@ def run_migrations_offline() -> None:
         target_metadata=target_metadata,
         literal_binds=True,
         dialect_opts={"paramstyle": "named"},
-        compare_type=True
     )
 
     with context.begin_transaction():
@@ -87,7 +88,7 @@ def run_migrations_online() -> None:
 
     with connectable.connect() as connection:
         context.configure(
-            connection=connection, target_metadata=target_metadata, compare_type=True
+            connection=connection, target_metadata=target_metadata
         )
 
         with context.begin_transaction():
