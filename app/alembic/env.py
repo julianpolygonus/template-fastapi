@@ -1,4 +1,3 @@
-import os
 from logging.config import fileConfig
 
 from sqlalchemy import engine_from_config
@@ -13,6 +12,7 @@ config = context.config
 from app.config.config import settings
 from sqlmodel import SQLModel
 #Importar modelos
+#Nota: Importe todos los modelos necesarios
 from app.models.hero_model import Hero
 from app.models.team_model import Team
 from app.models.usuario_model import Usuario
@@ -35,13 +35,8 @@ target_metadata = SQLModel.metadata
 # my_important_option = config.get_main_option("my_important_option")
 # ... etc.
 
-def get_url():
-    user = os.getenv("POSTGRES_USER", "postgres")
-    password = os.getenv("POSTGRES_PASSWORD", "")
-    server = os.getenv("POSTGRES_SERVER", "db")
-    port = os.getenv("POSTGRES_PORT", "5432")
-    db = os.getenv("POSTGRES_DB", "app")
-    return f"postgresql+psycopg://{user}:{password}@{server}:{port}/{db}"
+def get_url_postgresql():
+    return str(settings.SQLALCHEMY_DATABASE_URI)
 
 def get_url_sqlite():
     sqlite_file_name = settings.SQLITE_FILE_NAME
@@ -59,7 +54,7 @@ def run_migrations_offline() -> None:
     script output.
 
     """
-    url = get_url_sqlite()
+    url = get_url_postgresql() #Cambiar para el caso de postgresql o sqlite
     context.configure(
         url=url,
         target_metadata=target_metadata,
@@ -78,7 +73,7 @@ def run_migrations_online() -> None:
 
     """
     configuration = config.get_section(config.config_ini_section)
-    configuration["sqlalchemy.url"] = get_url_sqlite()
+    configuration["sqlalchemy.url"] = get_url_postgresql() #Cambiar para el caso de postgresql o sqlite
 
     connectable = engine_from_config(
         configuration,

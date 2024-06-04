@@ -5,6 +5,7 @@ LABEL maintainer="Sebastian Ramirez <tiangolo@gmail.com>"
 COPY requirements.txt /tmp/requirements.txt
 RUN pip install --no-cache-dir --upgrade -r /tmp/requirements.txt
 
+COPY ./alembic.ini /app/
 COPY ./app /app/app
 
 # Establece la variable de entorno para evitar la generación de archivos de caché bytecode

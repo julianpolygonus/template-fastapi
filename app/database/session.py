@@ -1,15 +1,18 @@
 from sqlmodel import SQLModel, create_engine, Session, select
 from sqlalchemy import Engine
+from sqlalchemy import event #Corregir problema con foreign keys en sqlite
 from tenacity import after_log, before_log, retry, stop_after_attempt, wait_fixed
 import logging
-#Importamos todos los modelos
-from app.models import hero_model, prueba_hero_model, team_model, usuario_model, prueba_model
+#Importamos todos los modelos, en caso de que no se ejecuten migraciones
+#from app.models import hero_model, prueba_hero_model, team_model, usuario_model, prueba_model
 from app.config.config import settings
 
 #Motor(Engine) de base de datos: maneja la comunicacion con la base de datos, normalmente solo se tiene un engine para toda la aplicacion y reutilizarlo en todas partes.
 ###################################################
-connect_args = {"check_same_thread": False} # Solo es necesario para SQLite
-engine = create_engine(str(settings.SQLITE_URL), echo=bool(settings.ECHO), connect_args=connect_args) # Para el caso de base de datos postgresql, cambiar settings.SQLITE_URL por settings.SQLALCHEMY_DATABASE_URI
+#connect_args = {"check_same_thread": False} # Solo es necesario para SQLite
+#engine = create_engine(str(settings.SQLITE_URL), echo=bool(settings.ECHO), connect_args=connect_args) # Para el caso de base de datos postgresql, cambiar settings.SQLITE_URL por settings.SQLALCHEMY_DATABASE_URI
+#event.listen(engine, "connect", lambda c, _: c.execute("PRAGMA foreign_keys = ON")) #Solucion a problema de integridad relacional con claves foraneas ocasionado por SQLite
+engine = create_engine(str(settings.SQLALCHEMY_DATABASE_URI), echo=bool(settings.ECHO)) # Para el caso de base de datos postgresql, cambiar settings.SQLITE_URL por settings.SQLALCHEMY_DATABASE_URI
 
 def function_create_tables():
     #crear las tablas en sqlite
