@@ -18,6 +18,7 @@ from app.models.team_model import Team
 from app.models.usuario_model import Usuario
 from app.models.prueba_hero_model import Hero_test
 from app.models.prueba_model import Prueba
+from app.models.prueba2_model import Prueba2
 
 # Interpret the config file for Python logging.
 # This line sets up loggers basically.

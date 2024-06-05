@@ -3,7 +3,7 @@
 # Deja que la DB comience
 
 echo "##### Hola, este es un mensaje desde el script bash para ver que esta corriendo.####"
-echo "##### A continuacion vamos a ejecutar el script de python.####"
+echo "##### A continuacion vamos a ejecutar el script de python. Para verificar conexion con base de datos####"
 
 python /app/app/database/session.py
 
@@ -12,7 +12,7 @@ echo "##### El script python se ejecuto correctamente ####"
 echo "##### Vamos a ejecutar las migraciones con alembic para generar las tablas ####"
 
 # Run migrations
-python -m alembic upgrade head
+python -m alembic upgrade head # Aca se crean las tablas de la base de datos
 
 echo "##### Migraciones ejecutadas con exito ####"
 
