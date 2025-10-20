@@ -211,6 +211,7 @@ async def read_users(
     *
     ,session: Session = Depends(get_session)
     #,current_user: Usuario = Depends(get_current_user_cookie)
+    ,current_user: Usuario = Depends(get_current_user)
     #,current_user: Usuario = Depends(get_current_active_root)
     ):
     '''

@@ -28,9 +28,12 @@ class UsuarioService(AppService):
     #Autenticar un usuario (Posee excepciones personalizadas)
 #################################################################################################
     def authenticate(self, email : str, password: str) -> ServiceResult:
-        
-        usuario = UsuarioCRUD(self.session).read_user_by_email(email)
-        
+
+        # Intentar buscar por username primero, luego por email
+        usuario = UsuarioCRUD(self.session).read_user_by_username(email)
+        if not usuario:
+            usuario = UsuarioCRUD(self.session).read_user_by_email(email)
+
         if not usuario:
             return ServiceResult(AppException.Authenticate({
                 "Detalle":"Email o contraseña incorrectos"

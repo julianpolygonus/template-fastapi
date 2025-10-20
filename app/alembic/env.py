@@ -55,7 +55,7 @@ def run_migrations_offline() -> None:
     script output.
 
     """
-    url = get_url_postgresql() #Cambiar para el caso de postgresql o sqlite
+    url = get_url_sqlite() #Cambiar para el caso de postgresql o sqlite
     context.configure(
         url=url,
         target_metadata=target_metadata,
@@ -74,7 +74,7 @@ def run_migrations_online() -> None:
 
     """
     configuration = config.get_section(config.config_ini_section)
-    configuration["sqlalchemy.url"] = get_url_postgresql() #Cambiar para el caso de postgresql o sqlite
+    configuration["sqlalchemy.url"] = get_url_sqlite() #Cambiar para el caso de postgresql o sqlite
 
     connectable = engine_from_config(
         configuration,

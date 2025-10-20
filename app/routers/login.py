@@ -38,32 +38,7 @@ async def authenticate(
     return main.templates.TemplateResponse("views/login/authenticate.html", {"request":request})
 #################################################################################################
   
-#Login autenticacion con cookie (Posee excepciones personalizadas)
-#(Falta redireccion utilizando el patron POST/REDIRECT/GET)
-#Analizar si es mejor que el patron POST/REDIRECT/GET se presente en la capa de presentacion utilizando javascript (Actualmente esta con js)
-#Analizar si es mejor que la cookie se cree en el modulo de servicios y solo tener un return aca
-#################################################################################################
-@router.post(
-    "/login/authenticate"
-    ,response_model = Token
-    ,status_code = status.HTTP_200_OK
-    ,tags=["Login"]
-    )
-async def authenticate(
-    *
-    ,response: Response
-    ,session: Session = Depends(get_session)
-    ,form_data: OAuth2PasswordRequestForm = Depends()
-    ):
-    
-    result = UsuarioService(session).authenticate(email= form_data.username, password= form_data.password)
-    if result.success==False:
-        return handle_result(result) 
-    else:
-        token_resul= handle_result(result)['access_token']
-        response.set_cookie("session", token_resul,secure=True,httponly=True,samesite="lax")
-        return handle_result(result)
-#################################################################################################
+
 
 #Test de login autenticacion con cookie, solo los usuarios autenticados pueden ingresar
 #################################################################################################
@@ -191,9 +166,36 @@ async def login_access_token(
     """
     OAuth2 compatible token login, get an access token for future requests
     """
-    token = UsuarioService(session).authenticate(username= form_data.username, password= form_data.password)
+    token = UsuarioService(session).authenticate(email= form_data.username, password= form_data.password)
 
     return handle_result(token)
+#################################################################################################
+
+#Login autenticacion con cookie (Posee excepciones personalizadas)
+#(Falta redireccion utilizando el patron POST/REDIRECT/GET)
+#Analizar si es mejor que el patron POST/REDIRECT/GET se presente en la capa de presentacion utilizando javascript (Actualmente esta con js)
+#Analizar si es mejor que la cookie se cree en el modulo de servicios y solo tener un return aca
+#################################################################################################
+@router.post(
+    "/login/authenticate"
+    ,response_model = Token
+    ,status_code = status.HTTP_200_OK
+    ,tags=["Login"]
+    )
+async def authenticate(
+    *
+    ,response: Response
+    ,session: Session = Depends(get_session)
+    ,form_data: OAuth2PasswordRequestForm = Depends()
+    ):
+    
+    result = UsuarioService(session).authenticate(email= form_data.username, password= form_data.password)
+    if result.success==False:
+        return handle_result(result) 
+    else:
+        token_resul= handle_result(result)['access_token']
+        response.set_cookie("session", token_resul,secure=True,httponly=True,samesite="lax")
+        return handle_result(result)
 #################################################################################################
 
 #Test Login FastAPI
